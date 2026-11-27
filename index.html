@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #2b091c 0%, #12040d 60%, #070105 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 24px;
+    }
+    /* Pantalla de bloqueo si entran sin el link secreto */
+    #bloqueo {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    #bloqueo h2 { font-size: 1.3rem; color: #ff7597; }
+    #bloqueo p { font-size: 0.9rem; color: #b88c9e; max-width: 280px; }
+
+    /* Contenido principal */
+    #contenido {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      animation: aparecer 1.2s ease forwards;
+    }
+    .subtitulo {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffb3c6;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .titulo-principal {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.6rem, 15vw, 5.5rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #ff758f, #ffb3c6, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 77, 109, 0.55));
+      animation: latido 2.4s infinite ease-in-out;
+      margin: 10px 0 22px;
+    }
+    .frase {
+      font-size: 1.05rem;
+      color: #ffe5ec;
+      max-width: 310px;
+      min-height: 56px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      transition: opacity 0.3s ease;
+    }
+    .btn-amor {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.45);
+      cursor: pointer;
+    }
+    .btn-amor:active { transform: scale(0.95); }
+    .corazon {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: flotar 2.2s ease-out forwards;
+      z-index: 5;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes flotar {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-160px) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bloqueo">
+    <div style="font-size: 3rem;">🔒</div>
+    <h2>Página Privada</h2>
+    <p>Este espacio es exclusivo y solo puede abrirse con su enlace secreto.</p>
+  </div>
+
+  <div id="contenido">
+    <div class="subtitulo">Solo para ti</div>
+    <h1 class="titulo-principal">I love you<br>Sarita</h1>
+    <p class="frase" id="frase">Toca la pantalla o el botón para descubrir cuánto te quiero ❤️</p>
+    <button class="btn-amor" onclick="cambiarFrase(event)">Toca aquí ✨</button>
+  </div>
+
+  <script>
+    const CLAVE_SECRETA = "sarita";
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("para") === CLAVE_SECRETA) {
+      document.getElementById("contenido").style.display = "flex";
+    } else {
+      document.getElementById("bloqueo").style.display = "flex";
+    }
+
+    const frases = [
+      "Eres lo más bonito que me ha pasado en la vida ❤️",
+      "Cada día a tu lado es mi lugar favorito ✨",
+      "No importa dónde esté, siempre pienso en ti 💕",
+      "Tu sonrisa ilumina hasta mis días más grises 🌹",
+      "Te amo hoy, mañana y siempre, Sarita 💖"
+    ];
+    let indice = 0;
+
+    function crearCorazon(x, y) {
+      const el = document.createElement("div");
+      el.className = "corazon";
+      const emojis = ["❤️", "💖", "💕", "✨", "🌹"];
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (x - 12) + "px";
+      el.style.top = (y - 12) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function cambiarFrase(e) {
+      e.stopPropagation();
+      const texto = document.getElementById("frase");
+      texto.style.opacity = 0;
+      setTimeout(() => {
+        texto.textContent = frases[indice];
+        texto.style.opacity = 1;
+        indice = (indice + 1) % frases.length;
+      }, 200);
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          crearCorazon(window.innerWidth / 2 + (Math.random() * 140 - 70), window.innerHeight / 2);
+        }, i * 80);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (params.get("para") === CLAVE_SECRETA) {
+        crearCorazon(e.clientX, e.clientY);
+      }
+    });
+  </script>
+</body>
+</html>
